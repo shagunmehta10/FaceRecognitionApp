@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Viewfinder{% endblock %} · Face Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Viewfinder</a>
+    <nav aria-label="Main">
+      <a href="/" {% if page == 'recognize' %}aria-current="page"{% endif %}>Recognize</a>
+      <a href="/people" {% if page == 'people' %}aria-current="page"{% endif %}>People</a>
+      <a href="/activity" {% if page == 'activity' %}aria-current="page"{% endif %}>Activity</a>
+      <a href="/model" {% if page == 'model' %}aria-current="page"{% endif %}>Model</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="foot">
+    Face data is biometric data. Only enroll people who have agreed, and delete them when they ask.
+    Recognition here uses classic LBPH — it is a learning project, not a security system.
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

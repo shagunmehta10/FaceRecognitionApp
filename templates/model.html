@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Model{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>How good is the model, honestly?</h1>
+  <p class="lead">These numbers come from images the model never trained on. They only cover the 15 demo subjects — people you enroll are not part of this test.</p>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="grid2" style="margin-top:16px">
+  <section class="panel"><h2>Confusion matrix</h2><p class="muted small">Rows: true subject · columns: predicted subject. Diagonal = correct.</p><div class="cm" id="cm"></div></section>
+  <aside class="panel">
+    <h2>Unknown-person cut-off</h2><p id="calib" class="muted" style="margin-top:8px"></p>
+    <h3 style="margin-top:20px">Settings</h3><p id="params" class="muted small mono" style="margin-top:6px"></p>
+    <div class="row" style="margin-top:20px"><button id="retrain" class="ghost">Retrain now</button><span class="small muted" id="when"></span></div>
+  </aside>
+</div>
+<section class="panel" style="margin-top:16px"><h2>Per-subject results</h2><div class="tablewrap"><table><thead><tr><th>Subject</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="pc"></tbody></table></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='model.js') }}"></script>{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Activity{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Recognition activity</h1>
+  <p class="lead">Every upload and every change in who is in front of the live camera is logged here. Photos are never stored — only the result.</p>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="grid2" style="margin-top:16px">
+  <section class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2>Log</h2>
+      <div class="row">
+        <select id="filter" aria-label="Filter"><option value="">All</option><option value="recognized">Recognized</option><option value="unknown">Unknown</option></select>
+        <button class="ghost" id="csv">Export CSV</button>
+        <button class="danger" id="clear">Clear</button>
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Time</th><th>Result</th><th>Who</th><th>Distance</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <aside class="panel">
+    <h2>Last 7 days</h2><div class="bars" id="bars"></div>
+    <h3 style="margin-top:22px">Most seen</h3><div id="top" class="muted" style="margin-top:6px"></div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='activity.js') }}"></script>{% endblock %}

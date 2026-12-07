@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Recognize{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Who is in the frame?</h1>
+  <p class="lead">Upload a photo or point your camera at a face. Faces the model has not enrolled are reported as unknown instead of being forced onto the nearest person.</p>
+</div>
+<div class="grid2">
+  <section>
+    <div class="stage-wrap"><div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <img id="still" alt="Selected photo">
+      <canvas id="overlay"></canvas>
+      <div class="empty"><strong>Drop a photo here</strong><span>or choose a file / start the camera below</span></div>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    </div></div>
+    <div class="tabs">
+      <input type="file" id="file" accept="image/*" hidden>
+      <button class="flash" id="pick">Choose photo</button>
+      <button class="ghost" id="camToggle">Start camera</button>
+      <button class="ghost" id="liveToggle" disabled><span class="live-dot" id="liveDot" hidden></span><span id="liveLabel">Live recognition</span></button>
+    </div>
+    <p class="muted small" style="margin-top:10px" id="hint">Tip: front-facing, evenly lit faces work best. Demo subjects are from the Yale face dataset (grayscale, 1990s) — try the images in <span class="mono">seed_data/yale/test</span>.</p>
+  </section>
+  <aside class="panel">
+    <h2>Readout</h2>
+    <div class="readout" id="readout"><p class="empty-note">Nothing analysed yet.</p></div>
+    <p class="muted small" style="margin-top:14px" id="thr"></p>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='recognize.js') }}"></script>{% endblock %}
