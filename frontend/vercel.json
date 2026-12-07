@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://face-recognition-app-yp0a.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://face-recognition-app-yp0a.onrender.com/health"
+    },
+    {
+      "source": "/people",
+      "destination": "/people.html"
+    },
+    {
+      "source": "/activity",
+      "destination": "/activity.html"
+    },
+    {
+      "source": "/model",
+      "destination": "/model.html"
+    }
+  ]
+}
