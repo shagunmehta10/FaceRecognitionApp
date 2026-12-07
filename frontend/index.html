@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewfinder · Face Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/index.html"><span class="mark" aria-hidden="true"></span>Viewfinder</a>
+    <nav aria-label="Main">
+      <a href="/">Recognize</a>
+      <a href="/people.html">People</a>
+      <a href="/activity.html">Activity</a>
+      <a href="/model.html">Model</a>
+    </nav>
+  </header>
+  <main><div class="pagehead">
+  <h1>Who is in the frame?</h1>
+  <p class="lead">Upload a photo or point your camera at a face. Faces the model has not enrolled are reported as unknown instead of being forced onto the nearest person.</p>
+</div>
+<div class="grid2">
+  <section>
+    <div class="stage-wrap"><div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <img id="still" alt="Selected photo">
+      <canvas id="overlay"></canvas>
+      <div class="empty"><strong>Drop a photo here</strong><span>or choose a file / start the camera below</span></div>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    </div></div>
+    <div class="tabs">
+      <input type="file" id="file" accept="image/*" hidden>
+      <button class="flash" id="pick">Choose photo</button>
+      <button class="ghost" id="camToggle">Start camera</button>
+      <button class="ghost" id="liveToggle" disabled><span class="live-dot" id="liveDot" hidden></span><span id="liveLabel">Live recognition</span></button>
+    </div>
+    <p class="muted small" style="margin-top:10px" id="hint">Tip: front-facing, evenly lit faces work best. Demo subjects are from the Yale face dataset (grayscale, 1990s) — try the images in <span class="mono">seed_data/yale/test</span>.</p>
+  </section>
+  <aside class="panel">
+    <h2>Readout</h2>
+    <div class="readout" id="readout"><p class="empty-note">Nothing analysed yet.</p></div>
+    <p class="muted small" style="margin-top:14px" id="thr"></p>
+  </aside>
+</div></main>
+  <footer class="foot">
+    Face data is biometric data. Only enroll people who have agreed, and delete them when they ask.
+    Recognition here uses classic LBPH — it is a learning project, not a security system.
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/recognize.js"></script>
+</body>
+</html>
