@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewfinder · Face Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/index.html"><span class="mark" aria-hidden="true"></span>Viewfinder</a>
+    <nav aria-label="Main">
+      <a href="/">Recognize</a>
+      <a href="/people.html" aria-current="page">People</a>
+      <a href="/activity.html">Activity</a>
+      <a href="/model.html">Model</a>
+    </nav>
+  </header>
+  <main><div class="pagehead">
+  <h1>People the model knows</h1>
+  <p class="lead">The 15 demo subjects come from the Yale dataset. Add yourself or a consenting friend with a few photos or a quick camera burst; the model retrains in a few seconds.</p>
+</div>
+<div class="grid2">
+  <section class="panel">
+    <div class="row" style="justify-content:space-between"><h2>Enrolled</h2><span class="muted small" id="count"></span></div>
+    <div class="people" id="people"></div>
+  </section>
+  <aside class="panel">
+    <h2>Add a person</h2>
+    <div class="stack" style="margin-top:14px">
+      <div><label for="name">Name</label><input type="text" id="name" maxlength="60" placeholder="e.g. Shagun"></div>
+      <div class="dropzone" id="drop" tabindex="0" role="button">Drop 3 or more photos here, or click to choose<br><span class="small">One clear face per photo. Only the cropped face is kept — not the photo.</span></div>
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <video class="cam" id="cam" playsinline muted></video>
+      <div class="row">
+        <button class="ghost" id="camBtn">Use camera</button>
+        <button class="ghost" id="burstBtn" hidden>Capture 8 photos</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <label class="check"><input type="checkbox" id="consent"><span>This person has agreed to have their face data stored in this app, and I know it can be deleted from the People page at any time.</span></label>
+      <button class="flash" id="enroll" disabled>Enroll &amp; retrain</button>
+      <p class="small muted" id="enrollMsg"></p>
+    </div>
+  </aside>
+</div></main>
+  <footer class="foot">
+    Face data is biometric data. Only enroll people who have agreed, and delete them when they ask.
+    Recognition here uses classic LBPH — it is a learning project, not a security system.
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/people.js"></script>
+</body>
+</html>
