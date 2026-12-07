@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewfinder · Face Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/index.html"><span class="mark" aria-hidden="true"></span>Viewfinder</a>
+    <nav aria-label="Main">
+      <a href="/">Recognize</a>
+      <a href="/people.html">People</a>
+      <a href="/activity.html">Activity</a>
+      <a href="/model.html" aria-current="page">Model</a>
+    </nav>
+  </header>
+  <main><div class="pagehead">
+  <h1>How good is the model, honestly?</h1>
+  <p class="lead">These numbers come from images the model never trained on. They only cover the 15 demo subjects — people you enroll are not part of this test.</p>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="grid2" style="margin-top:16px">
+  <section class="panel"><h2>Confusion matrix</h2><p class="muted small">Rows: true subject · columns: predicted subject. Diagonal = correct.</p><div class="cm" id="cm"></div></section>
+  <aside class="panel">
+    <h2>Unknown-person cut-off</h2><p id="calib" class="muted" style="margin-top:8px"></p>
+    <h3 style="margin-top:20px">Settings</h3><p id="params" class="muted small mono" style="margin-top:6px"></p>
+    <div class="row" style="margin-top:20px"><button id="retrain" class="ghost">Retrain now</button><span class="small muted" id="when"></span></div>
+  </aside>
+</div>
+<section class="panel" style="margin-top:16px"><h2>Per-subject results</h2><div class="tablewrap"><table><thead><tr><th>Subject</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="pc"></tbody></table></div></section></main>
+  <footer class="foot">
+    Face data is biometric data. Only enroll people who have agreed, and delete them when they ask.
+    Recognition here uses classic LBPH — it is a learning project, not a security system.
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/model.js"></script>
+</body>
+</html>
