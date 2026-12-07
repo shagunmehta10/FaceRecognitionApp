@@ -1,5 +1,12 @@
 # Viewfinder – Face Recognition (Flask + OpenCV LBPH + SQLite)
 
+## Live Demo
+
+- **Web app:** https://face-recognition-frontend-brown.vercel.app
+- **Backend health:** https://face-recognition-app-yp0a.onrender.com/health
+
+The frontend is hosted on Vercel and proxies `/api/*` requests to the Flask API on Render. The hosted app supports photo uploads and browser-camera recognition over HTTPS. The free Render service may sleep when idle, so the first request can take a little longer.
+
 ## Run it (Windows)
 Double-click `run_windows.bat`, or in a terminal:
 
